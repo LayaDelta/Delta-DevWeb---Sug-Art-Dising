@@ -1,3 +1,4 @@
+import process from 'node:process'
 import react, { reactCompilerPreset } from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -15,7 +16,7 @@ export default defineConfig({
       jsxRuntime: 'automatic'
     })
   ],
-  base: '/Delta-DevWeb---Sug-Art-Dising/',
+  base: process.env.VITE_BASE || '/Delta-DevWeb---Sug-Art-Dising/',
   
   css: {
     devSourcemap: false
