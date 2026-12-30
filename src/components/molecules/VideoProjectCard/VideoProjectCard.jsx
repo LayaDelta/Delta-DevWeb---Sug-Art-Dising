@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { assetUrl } from '../../../utils/asset';
 import './VideoProjectCard.css';
 
 const getEmbedUrl = (url) => {
@@ -33,9 +34,11 @@ const PlayIcon = () => (
 const VideoProjectCard = ({ project }) => {
   const { t } = useTranslation();
   const [isPlaying, setIsPlaying] = useState(false);
-  const hasVideo = Boolean(project.videoUrl);
+  const isLocalVideo = Boolean(project.videoSrc);
+  const hasVideo = Boolean(project.videoUrl || project.videoSrc);
   const title = t(project.titleKey);
   const description = t(project.descriptionKey);
+  const poster = project.thumbnail ? assetUrl(project.thumbnail) : undefined;
 
   if (!hasVideo) {
     return (
@@ -65,14 +68,27 @@ const VideoProjectCard = ({ project }) => {
     <article className="video-card">
       <div className="video-card__media">
         {isPlaying ? (
-          <iframe
-            className="video-card__iframe"
-            src={getEmbedUrl(project.videoUrl)}
-            title={title}
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+          isLocalVideo ? (
+            <video
+              className="video-card__video"
+              controls
+              autoPlay
+              playsInline
+              preload="none"
+              poster={poster}
+            >
+              <source src={assetUrl(project.videoSrc)} type="video/mp4" />
+            </video>
+          ) : (
+            <iframe
+              className="video-card__iframe"
+              src={getEmbedUrl(project.videoUrl)}
+              title={title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
+          )
         ) : (
           <button
             type="button"
@@ -80,10 +96,10 @@ const VideoProjectCard = ({ project }) => {
             onClick={() => setIsPlaying(true)}
             aria-label={`${t('home.videoEditing.playLabel')}: ${title}`}
           >
-            {project.thumbnail && (
+            {poster && (
               <img
                 className="video-card__thumb"
-                src={project.thumbnail}
+                src={poster}
                 alt=""
                 loading="lazy"
                 decoding="async"

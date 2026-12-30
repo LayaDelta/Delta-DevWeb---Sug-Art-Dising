@@ -1,4 +1,4 @@
-﻿{
+{
   "home": {
     "welcome": {
       "eyebrow": "Hola, soy",
@@ -86,12 +86,28 @@
         }
       },
       "projectsTitle": "Proyectos",
-      "projectsLead": "Aquí publicaré una selección de mis trabajos de edición de video.",
+      "projectsLead": "Selección de trabajos de edición de video.",
       "upcomingBadge": "Próximamente",
       "upcomingTitle": "Proyecto por publicar",
       "upcomingDescription": "Muy pronto añadiré aquí una muestra de mis trabajos de edición de video.",
       "thumbnailAlt": "Marcador de posición para proyecto de edición de video",
-      "playLabel": "Reproducir video"
+      "playLabel": "Reproducir video",
+      "projects": {
+        "items": {
+          "laExcusa": {
+            "title": "La excusa que me repetí todo el año",
+            "description": "Edición de video con clips de anime, subtítulos y montaje narrativo."
+          },
+          "perfumes": {
+            "title": "Perfumes",
+            "description": "Video corto en formato vertical con tomas de producto y ritmo visual."
+          },
+          "rinItoshi": {
+            "title": "Rin Itoshi: Dependencia y Desintegración",
+            "description": "Edición con animación gráfica, texto en pantalla y efectos visuales."
+          }
+        }
+      }
     },
     "contact": {
       "title": "Contáctame",
@@ -130,5 +146,3 @@
     "navigation": "Navegación principal"
   }
 }
-
-
