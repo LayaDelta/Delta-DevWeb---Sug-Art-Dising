@@ -1,25 +1,31 @@
-import React from 'react';
 import { useTranslation } from 'react-i18next';
 import './LanguageSwitcher.css';
 
 const LanguageSwitcher = () => {
-  const { i18n } = useTranslation();
+  const { i18n, t } = useTranslation();
+  const current = i18n.resolvedLanguage?.startsWith('en') ? 'en' : 'es';
 
   const changeLanguage = (lng) => {
-    i18n.changeLanguage(lng);
+    if (lng !== current) i18n.changeLanguage(lng);
   };
 
   return (
-    <div className="language-switcher">
-      <button 
-        className={`language-btn ${i18n.language === 'es' || i18n.language?.startsWith('es') ? 'active' : ''}`}
+    <div className="language-switcher" role="group" aria-label={t('navbar.language')}>
+      <button
+        type="button"
+        className={`language-btn ${current === 'es' ? 'active' : ''}`}
         onClick={() => changeLanguage('es')}
+        aria-pressed={current === 'es'}
+        lang="es"
       >
         ES
       </button>
-      <button 
-        className={`language-btn ${i18n.language === 'en' || i18n.language?.startsWith('en') ? 'active' : ''}`}
+      <button
+        type="button"
+        className={`language-btn ${current === 'en' ? 'active' : ''}`}
         onClick={() => changeLanguage('en')}
+        aria-pressed={current === 'en'}
+        lang="en"
       >
         EN
       </button>

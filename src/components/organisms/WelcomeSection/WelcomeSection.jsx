@@ -1,76 +1,42 @@
-import { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
-import { smoothScrollTo } from "../../../utils/scroll";
-import Image from "../../atoms/image/Image";
-import Paragraph from "../../atoms/paragraph/Paragraph";
-import Title from "../../atoms/title/Title";
-import "./WelcomeSection.css";
+﻿import { useTranslation } from 'react-i18next';
+import Button from '../../atoms/Button/Button';
+import { assetUrl } from '../../../utils/asset';
+import './WelcomeSection.css';
 
-const calculateAge = () => {
-  const today = new Date();
-  const birthDate = new Date('2006-01-04');
-  let age = today.getFullYear() - birthDate.getFullYear();
-  const m = today.getMonth() - birthDate.getMonth();
-  if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
-      age--;
-  }
-  return age;
-};
-
-const useCountUp = (end, duration) => {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let startTimestamp = null;
-    const step = (timestamp) => {
-      if (!startTimestamp) startTimestamp = timestamp;
-      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-      setCount(Math.floor(progress * end));
-      if (progress < 1) {
-        window.requestAnimationFrame(step);
-      }
-    };
-    window.requestAnimationFrame(step);
-  }, [end, duration]);
-
-  return count;
-};
-
-const WelcomeSection = ({ imgSrc, titleText, paragraphText }) => { 
+const WelcomeSection = ({ imgSrc, titleText, paragraphText }) => {
   const { t } = useTranslation();
-  const targetAge = calculateAge();
-  const animatedAge = useCountUp(targetAge, 2000);
-  const animatedExp = useCountUp(2, 2000);
+
+  const scrollTo = (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
-    <div className="welcome-section">
+    <section className="welcome-section" aria-labelledby="hero-title">
       <div className="profile-img-container">
-        <Image src={imgSrc} alt="Welcome Image" />
-      </div>
-      <div className="badges-container">
-        <div className="age-badge">
-          <span className="age-label">{t('home.welcome.ageLabel', 'Edad: ')}</span>
-          <span className="age-number">{animatedAge}</span>
-        </div>
-        <div className="age-badge">
-          <span className="age-label">{t('home.welcome.expLabel', 'Años programando FrontEnd: ')}</span>
-          <span className="age-number">{animatedExp}</span>
-        </div>
+        <img
+          src={imgSrc}
+          alt={t('home.welcome.photoAlt')}
+          width="192"
+          height="192"
+          decoding="async"
+          fetchPriority="high"
+        />
       </div>
       <div className="welcome-text">
-        <Title text={titleText} />
-        <Paragraph text={paragraphText} />
+        <p className="hero-eyebrow">{t('home.welcome.eyebrow')}</p>
+        <h1 id="hero-title" className="hero-title">{titleText}</h1>
+        <p className="hero-role">{t('home.welcome.role')}</p>
+        <p className="hero-paragraph">{paragraphText}</p>
+        <div className="hero-actions">
+          <Button onClick={() => scrollTo('video-editing')}>{t('home.welcome.ctaVideo')}</Button>
+          <Button variant="secondary" onClick={() => scrollTo('contact')}>
+            {t('home.welcome.ctaContact')}
+          </Button>
+        </div>
       </div>
-
-      <div 
-        className="scroll-indicator" 
-        onClick={() => smoothScrollTo("skills", 80)}
-        aria-label="Scroll down"
-      >
-        <span className="arrow"></span>
-      </div>
-    </div>
+    </section>
   );
 };
 
 export default WelcomeSection;
+

@@ -1,14 +1,40 @@
 {
   "home": {
     "welcome": {
-      "title": "¡Hola, soy Juan Miguel Laya Muñoz!",
-      "paragraph": "Desarrollador Web Mid-Level | React • Next.js • Node.js | Apasionado | FrontEnd | Estudiante de Ingeniería en Sistemas Avanzados en la Universidad Nacional Experimental de los Llanos Centrales «Rómulo Gallegos». Combino habilidades técnicas sólidas con una mentalidad analítica, metódica y orientada a los detalles.",
-      "ageLabel": "Edad: ",
-      "expLabel": "Años programando FrontEnd: "
+      "eyebrow": "Hola, soy",
+      "title": "Juan Miguel Laya Muñoz",
+      "role": "Desarrollador Web",
+      "paragraph": "Desarrollador Web con formación en Ingeniería en Sistemas. Construyo interfaces claras y funcionales con React, JavaScript, HTML y CSS, y complemento mi trabajo con edición de video y diseño gráfico.",
+      "photoAlt": "Isotipo de Delta-DevWeb",
+      "ctaVideo": "Ver proyectos de video",
+      "ctaContact": "Contáctame"
+    },
+    "about": {
+      "title": "Formación y experiencia",
+      "lead": "Resumen de mi trayectoria académica y laboral.",
+      "educationTitle": "Formación académica",
+      "degree": "7mo semestre de Ingeniería en Sistemas",
+      "university": "Universidad Rómulo Gallegos",
+      "status": "Estudiante inactivo",
+      "highSchool": "Bachiller",
+      "highSchoolPlace": "U.E. José María Ayala Romero",
+      "year": "2022",
+      "experienceTitle": "Experiencia laboral",
+      "experienceRole": "Comerciante y vendedor independiente",
+      "note": "La edición de video y el diseño gráfico se presentan como habilidades complementarias, no como experiencia laboral.",
+      "detailsTitle": "Datos adicionales",
+      "locationLabel": "Ubicación",
+      "location": "Zaraza, Guárico, Venezuela",
+      "languageLabel": "Idioma",
+      "language": "Español (nativo)",
+      "osLabel": "Sistemas operativos",
+      "os": "Windows, Linux y Mac",
+      "officeLabel": "Ofimática",
+      "office": "Word, Excel y PowerPoint"
     },
     "skills": {
       "title": "Habilidades Técnicas",
-      "text": "Tecnologías y herramientas que domino en mi día a día como desarrollador",
+      "text": "Tecnologías y herramientas que utilizo en mi día a día como desarrollador.",
       "categories": {
         "Frontend": "Frontend",
         "Backend": "Backend",
@@ -16,13 +42,19 @@
         "Gestión": "Gestión",
         "Herramientas": "Herramientas"
       },
+      "levels": {
+        "advanced": "Nivel avanzado",
+        "intermediate": "Nivel intermedio",
+        "basic": "Nivel básico"
+      },
       "descriptions": {
-        "React": "Biblioteca para interfaces de usuario",
+        "React.js": "Biblioteca para interfaces de usuario",
         "JavaScript": "Lenguaje de programación web",
-        "HTML5": "Estructura y estilos web",
-        "CSS3": "Estructura y estilos web",
-        "Node.js": "JavaScript runtime para backend",
+        "HTML": "Estructura de páginas web",
+        "CSS": "Estilos y diseño web",
+        "Node.js": "Entorno de ejecución de JavaScript para backend",
         "Express.js": "Framework para Node.js",
+        "PHP": "Lenguaje para desarrollo web del lado del servidor",
         "MySQL": "Base de datos relacional",
         "Git": "Control de versiones",
         "GitHub": "Plataforma de colaboración",
@@ -31,16 +63,46 @@
         "Jira": "Gestión de proyectos y tareas"
       }
     },
+    "videoEditing": {
+      "title": "Edición de Video",
+      "lead": "Habilidades de edición, animación y diseño aplicadas a contenido audiovisual.",
+      "toolsLabel": "Herramientas",
+      "areas": {
+        "editing": {
+          "title": "Edición de video profesional",
+          "text": "Edición de videos profesionales con CapCut Pro y Adobe Premiere Pro."
+        },
+        "motion": {
+          "title": "Animación gráfica y efectos visuales",
+          "text": "Animación gráfica y efectos visuales con Adobe After Effects."
+        },
+        "image": {
+          "title": "Edición y retoque de imágenes",
+          "text": "Edición y retoque de imágenes con Adobe Photoshop como apoyo."
+        },
+        "tools": {
+          "title": "Otras herramientas",
+          "text": "Apoyo en la creación de contenido y grabación con Canva y OBS."
+        }
+      },
+      "projectsTitle": "Proyectos",
+      "projectsLead": "Aquí publicaré una selección de mis trabajos de edición de video.",
+      "upcomingBadge": "Próximamente",
+      "upcomingTitle": "Proyecto por publicar",
+      "upcomingDescription": "Muy pronto añadiré aquí una muestra de mis trabajos de edición de video.",
+      "thumbnailAlt": "Marcador de posición para proyecto de edición de video",
+      "playLabel": "Reproducir video"
+    },
     "contact": {
       "title": "Contáctame",
       "subtitle": "¿Tienes alguna pregunta o propuesta? ¡Escríbeme!",
       "nameLabel": "Nombre",
-      "emailLabel": "Correo Electrónico",
+      "emailLabel": "Correo electrónico",
       "messageLabel": "Mensaje",
       "namePlaceholder": "Tu nombre",
       "emailPlaceholder": "tu@correo.com",
       "messagePlaceholder": "Escribe tu mensaje aquí...",
-      "send": "Enviar Mensaje",
+      "send": "Enviar mensaje",
       "sending": "Enviando...",
       "success": "¡Mensaje enviado con éxito!",
       "error": "Hubo un error al enviar el mensaje. Inténtalo de nuevo."
@@ -50,14 +112,20 @@
     "contact": "Contacto",
     "email": "Correo",
     "phone": "Teléfono",
-    "address": "Dirección",
-    "addressValue": "San Juan de los Morros, Edo. Guárico, Venezuela",
-    "socialNetworks": "Redes Sociales",
+    "location": "Ubicación",
+    "locationValue": "Zaraza, Guárico, Venezuela",
+    "socialNetworks": "Redes sociales",
     "copyright": "© 2026 Juan Miguel Laya Muñoz. Todos los derechos reservados."
   },
   "navbar": {
     "home": "Inicio",
+    "about": "Formación",
     "skills": "Habilidades",
-    "contact": "Contacto"
+    "video": "Edición de video",
+    "contact": "Contacto",
+    "menu": "Abrir o cerrar menú",
+    "closeMenu": "Cerrar menú",
+    "language": "Seleccionar idioma",
+    "navigation": "Navegación principal"
   }
 }

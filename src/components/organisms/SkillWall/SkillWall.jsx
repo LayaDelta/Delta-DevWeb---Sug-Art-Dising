@@ -1,56 +1,57 @@
-import { memo, useEffect, useRef, useState } from "react";
-import Container from "../../atoms/container/Container";
-import Paragraph from "../../atoms/paragraph/Paragraph";
-import Title from "../../atoms/title/Title";
-import SkillCategory from "../../molecules/SkillCategory/SkillCategory";
-import "./SkillWall.css";
+import { memo, useEffect, useRef, useState } from 'react';
+import Container from '../../atoms/Container/Container';
+import Paragraph from '../../atoms/Paragraph/Paragraph';
+import Title from '../../atoms/Title/Title';
+import SkillCategory from '../../molecules/SkillCategory/SkillCategory';
+import './SkillWall.css';
 
 const SkillWall = ({ title, text, skills }) => {
   const [visibleCategories, setVisibleCategories] = useState({});
   const categoryRefs = useRef([]);
 
   useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+      setVisibleCategories(Object.fromEntries(skills.map((_, index) => [index, true])));
+      return undefined;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const index = entry.target.dataset.index;
-            setVisibleCategories(prev => ({
-              ...prev,
-              [index]: true
-            }));
+            setVisibleCategories((prev) => ({ ...prev, [index]: true }));
             observer.unobserve(entry.target);
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0.15 }
     );
 
     categoryRefs.current.forEach((ref) => {
       if (ref) observer.observe(ref);
     });
 
-    return () => {
-      observer.disconnect();
-    };
-  }, []);
+    return () => observer.disconnect();
+  }, [skills]);
 
   return (
-    <Container className="skill-wall">
-      <Title text={title} />
-      <Paragraph text={text} />
+    <Container className="skill-wall section">
+      <Title as="h2" text={title} />
+      <Paragraph text={text} className="section-lead" />
       <div className="skills-grid">
         {skills.map((category, index) => (
           <div
             key={category.category || index}
-            ref={el => categoryRefs.current[index] = el}
+            ref={(el) => { categoryRefs.current[index] = el; }}
             data-index={index}
             className="category-wrapper"
           >
             <SkillCategory
               category={category.category}
               skills={category.skills}
-              isVisible={visibleCategories[index] || false}
+              isVisible={Boolean(visibleCategories[index])}
             />
           </div>
         ))}
