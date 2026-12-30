@@ -1,9 +1,13 @@
 ﻿import { useTranslation } from 'react-i18next';
 import Button from '../../atoms/Button/Button';
+import { assetUrl } from '../../../utils/asset';
 import './WelcomeSection.css';
 
 const WelcomeSection = ({ imgSrc, titleText, paragraphText }) => {
   const { t } = useTranslation();
+  const imgSrcSet = [96, 192, 384]
+    .map((width) => `${assetUrl(`assets/icons/logo-${width}.webp`)} ${width}w`)
+    .join(', ');
 
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -14,6 +18,8 @@ const WelcomeSection = ({ imgSrc, titleText, paragraphText }) => {
       <div className="profile-img-container">
         <img
           src={imgSrc}
+          srcSet={imgSrcSet}
+          sizes="(min-width: 900px) 230px, 120px"
           alt={t('home.welcome.photoAlt')}
           width="192"
           height="192"

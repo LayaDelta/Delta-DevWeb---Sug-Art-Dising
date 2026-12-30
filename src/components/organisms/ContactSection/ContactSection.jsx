@@ -36,9 +36,9 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="contact-section section" aria-labelledby="contact-title">
+    <section className="contact-section section" aria-labelledby="contact-title">
       <div className="contact-container">
-        <Title as="h2" text={t('home.contact.title')} className="contact-title" />
+        <Title as="h2" id="contact-title" text={t('home.contact.title')} />
         <p className="contact-subtitle" id="contact-subtitle">{t('home.contact.subtitle')}</p>
 
         <form ref={form} onSubmit={sendEmail} className="contact-form">

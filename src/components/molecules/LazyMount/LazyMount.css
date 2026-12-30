@@ -1,0 +1,4 @@
+.lazy-section {
+  width: 100%;
+  scroll-margin-top: var(--navbar-height);
+}

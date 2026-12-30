@@ -82,7 +82,7 @@
         },
         "tools": {
           "title": "Otras herramientas",
-          "text": "Apoyo en la creación de contenido y grabación con Canva y OBS."
+          "text": "Canva y OBS como herramientas de apoyo."
         }
       },
       "projectsTitle": "Proyectos",
@@ -130,4 +130,5 @@
     "navigation": "Navegación principal"
   }
 }
+
 

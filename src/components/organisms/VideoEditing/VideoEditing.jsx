@@ -31,7 +31,7 @@ const VideoEditing = () => {
   const { t } = useTranslation();
 
   return (
-    <section id="video-editing" className="video-section section" aria-labelledby="video-title">
+    <section className="video-section section" aria-labelledby="video-title">
       <Title as="h2" id="video-title" text={t('home.videoEditing.title')} />
       <p className="section-lead">{t('home.videoEditing.lead')}</p>
 

@@ -5,16 +5,22 @@ import Title from '../../atoms/Title/Title';
 import SkillCategory from '../../molecules/SkillCategory/SkillCategory';
 import './SkillWall.css';
 
+const getInitialVisibility = (skills) => {
+  if (typeof window === 'undefined') return {};
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    return Object.fromEntries(skills.map((_, index) => [index, true]));
+  }
+  return {};
+};
+
 const SkillWall = ({ title, text, skills }) => {
-  const [visibleCategories, setVisibleCategories] = useState({});
+  const [visibleCategories, setVisibleCategories] = useState(() => getInitialVisibility(skills));
   const categoryRefs = useRef([]);
+  const allVisible = Object.keys(visibleCategories).length === skills.length;
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-      setVisibleCategories(Object.fromEntries(skills.map((_, index) => [index, true])));
-      return undefined;
-    }
+    if (allVisible) return undefined;
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -34,7 +40,7 @@ const SkillWall = ({ title, text, skills }) => {
     });
 
     return () => observer.disconnect();
-  }, [skills]);
+  }, [allVisible]);
 
   return (
     <Container className="skill-wall section">

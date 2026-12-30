@@ -34,12 +34,11 @@ const Navbar = () => {
         className="navbar-logo"
         href="#home"
         onClick={(e) => scrollToSection(e, 'home')}
-        aria-label={t('navbar.home')}
       >
         <Logo
           title="</Delta-DevWeb\>"
           subtitle="Hollow Mind"
-          imglogo={assetUrl('assets/icons/logo-192.webp')}
+          imglogo={assetUrl('assets/icons/logo-96.webp')}
         />
       </a>
 
@@ -83,4 +82,5 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
 

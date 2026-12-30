@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://layadelta.github.io/Delta-DevWeb---Sug-Art-Dising/sitemap.xml

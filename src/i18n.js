@@ -10,13 +10,40 @@ const resources = {
   es: { translation: es },
 };
 
-const normalizeLanguage = (lng) => (lng?.startsWith('en') ? 'en' : 'es');
-
-const syncHtmlLang = (lng) => {
-  document.documentElement.lang = normalizeLanguage(lng);
+const metaByLanguage = {
+  es: {
+    title: 'Juan Miguel Laya Muñoz | Desarrollador Web',
+    description:
+      'Portafolio de Juan Miguel Laya Muñoz, Desarrollador Web: React, JavaScript, HTML, CSS y edición de video con CapCut Pro, Premiere Pro, After Effects y Photoshop.',
+  },
+  en: {
+    title: 'Juan Miguel Laya Muñoz | Web Developer',
+    description:
+      'Portfolio of Juan Miguel Laya Muñoz, Web Developer: React, JavaScript, HTML, CSS and video editing with CapCut Pro, Premiere Pro, After Effects and Photoshop.',
+  },
 };
 
-i18n.on('languageChanged', syncHtmlLang);
+const normalizeLanguage = (lng) => (lng?.startsWith('en') ? 'en' : 'es');
+
+const setMetaContent = (selector, content) => {
+  const element = document.querySelector(selector);
+  if (element) element.setAttribute('content', content);
+};
+
+const syncDocumentLanguage = (lng) => {
+  const language = normalizeLanguage(lng);
+  const meta = metaByLanguage[language];
+  document.documentElement.lang = language;
+  document.title = meta.title;
+  setMetaContent('meta[name="description"]', meta.description);
+  setMetaContent('meta[property="og:title"]', meta.title);
+  setMetaContent('meta[property="og:description"]', meta.description);
+  setMetaContent('meta[property="og:locale"]', language === 'en' ? 'en_US' : 'es_VE');
+  setMetaContent('meta[name="twitter:title"]', meta.title);
+  setMetaContent('meta[name="twitter:description"]', meta.description);
+};
+
+i18n.on('languageChanged', syncDocumentLanguage);
 
 i18n
   .use(LanguageDetector)
@@ -28,6 +55,6 @@ i18n
     interpolation: { escapeValue: false },
   });
 
-syncHtmlLang(i18n.resolvedLanguage || i18n.language);
+syncDocumentLanguage(i18n.resolvedLanguage || i18n.language);
 
 export default i18n;

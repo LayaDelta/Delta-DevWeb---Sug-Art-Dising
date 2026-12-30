@@ -1,4 +1,4 @@
-export const skills = [
+﻿export const skills = [
   {
     category: 'Frontend',
     skills: [
@@ -34,8 +34,4 @@ export const skills = [
   },
 ];
 
-export const additionalSkills = [
-  { key: 'operatingSystems', items: ['Windows', 'Linux', 'Mac'] },
-  { key: 'office', items: ['Word', 'Excel', 'PowerPoint'] },
-  { key: 'languages', items: ['Español (nativo)'] },
-];
+

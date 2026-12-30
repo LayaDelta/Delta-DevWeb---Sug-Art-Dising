@@ -14,7 +14,7 @@ const Footer = () => {
         <Logo
           title="</Delta-DevWeb\>"
           subtitle="Hollow Mind"
-          imglogo={assetUrl('assets/icons/logo-192.webp')}
+          imglogo={assetUrl('assets/icons/logo-96.webp')}
         />
       </div>
 
@@ -59,4 +59,5 @@ const Footer = () => {
 };
 
 export default Footer;
+
 

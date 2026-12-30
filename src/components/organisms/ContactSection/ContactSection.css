@@ -14,10 +14,6 @@
   text-align: center;
 }
 
-.contact-title {
-  font-size: var(--text-2xl);
-}
-
 .contact-subtitle {
   max-width: 46ch;
   margin: var(--space-3) auto var(--space-5);
