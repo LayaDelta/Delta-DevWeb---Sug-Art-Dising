@@ -1,4 +1,4 @@
-{
+﻿{
   "home": {
     "welcome": {
       "eyebrow": "Hola, soy",
@@ -119,6 +119,7 @@
   },
   "navbar": {
     "home": "Inicio",
+    "skip": "Saltar al contenido",
     "about": "Formación",
     "skills": "Habilidades",
     "video": "Edición de video",
@@ -129,3 +130,4 @@
     "navigation": "Navegación principal"
   }
 }
+

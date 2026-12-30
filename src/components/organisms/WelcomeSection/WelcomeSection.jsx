@@ -1,6 +1,5 @@
 ﻿import { useTranslation } from 'react-i18next';
 import Button from '../../atoms/Button/Button';
-import { assetUrl } from '../../../utils/asset';
 import './WelcomeSection.css';
 
 const WelcomeSection = ({ imgSrc, titleText, paragraphText }) => {

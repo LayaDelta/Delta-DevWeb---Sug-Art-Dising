@@ -1,65 +1,215 @@
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px; /* Altura del navbar */
-}
-
-/* src/styles/global.css */
 :root {
-  /* Fuentes principales */
-  --font-primary: "jost", sans-serif;
-  --font-secondary: 'Open Sans', sans-serif;
-  --font-mono: 'Fira Code', monospace;
-  
-  /* Tamaños de fuente */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
+  /* Color: identidad Hollow Mind (azules profundos) */
+  --color-bg: #070c18;
+  --color-bg-elevated: #0c1627;
+  --color-surface: #101d33;
+  --color-surface-hover: #15243d;
+  --color-border: rgba(143, 183, 227, 0.16);
+  --color-border-strong: rgba(143, 183, 227, 0.4);
+  --color-text: #e6effa;
+  --color-text-muted: #a9bdd6;
+  --color-text-subtle: #8ea6c2;
+  --color-accent: #8fb7e3;
+  --color-accent-strong: #bcd8f7;
+  --color-accent-contrast: #060b16;
+  --color-accent-soft: rgba(143, 183, 227, 0.12);
+  --color-focus: #cfe4fb;
+  --color-success: #7ee2b0;
+  --color-error: #ff9b9b;
+
+  /* Tipografía */
+  --font-sans: 'Jost Variable', 'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --text-xs: 0.78rem;
+  --text-sm: 0.9rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
-  
-  /* Pesos de fuente */
-  --font-light: 300;
-  --font-normal: 400;
-  --font-medium: 500;
-  --font-semibold: 600;
-  --font-bold: 700;
-  
-  /* Paleta de colores de Hollow Knight */
-  --hollow-dark: #0a0f1c;      /* Azul oscuro profundo */
-  --hollow-darker: #05070c;    /* Casi negro azulado */
-  --hollow-mid: #1a2638;       /* Azul grisáceo oscuro */
-  --hollow-light: #2a3a4f;     /* Azul apagado */
-  --hollow-accent: #4a6a8a;    /* Azul medio */
-  --hollow-glow: #6b8cae;      /* Azul brillante */
-  --hollow-pale: #8baac9;      /* Azul pálido */
-  --hollow-dream: #c5d5e6;     /* Azul muy claro */
-  --hollow-soul: #2c4f6e;      /* Azul alma */
-  --hollow-vessel: #1b2a3f;    /* Color del recipiente */
-  --hollow-eyes: #4a7a9e;      /* Color de ojos brillantes */
-  --hollow-wings: #3d5a73;      /* Toque verdoso oscuro */
+  --text-xl: clamp(1.2rem, 1.1rem + 0.5vw, 1.4rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-3xl: clamp(1.9rem, 1.5rem + 2vw, 2.75rem);
+  --text-4xl: clamp(2.4rem, 1.8rem + 3.4vw, 4rem);
+  --leading-tight: 1.15;
+  --leading-normal: 1.6;
+
+  /* Espaciado */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --section-padding: clamp(3rem, 2rem + 4vw, 5.5rem);
+
+  /* Radios */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px rgba(2, 6, 14, 0.4);
+  --shadow-md: 0 12px 30px rgba(2, 6, 14, 0.45);
+  --shadow-glow: 0 0 32px rgba(107, 150, 199, 0.22);
+
+  /* Layout */
+  --container-max: 1080px;
+  --navbar-height: 68px;
+
+  font-family: var(--font-sans);
+  font-size: 100%;
+  color-scheme: dark;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Fondo principal */
+@media (min-width: 768px) {
+  :root {
+    --navbar-height: 76px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--navbar-height);
+}
+
 body {
-  font-family: var(--font-primary);
-  font-size: var(--text-lg);
-  font-weight: var(--font-normal);
-  line-height: 1.5;
-  color: var(--hollow-dream);
   margin: 0;
-  padding: 0;
+  min-width: 320px;
   min-height: 100vh;
-  background: radial-gradient(ellipse at center, var(--hollow-mid) 0%, var(--hollow-dark) 50%, var(--hollow-darker) 100%);
-  position: relative;
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(79, 127, 179, 0.22), transparent 60%),
+    radial-gradient(50rem 34rem at 90% 10%, rgba(107, 150, 199, 0.14), transparent 65%),
+    radial-gradient(60rem 50rem at 50% 110%, rgba(44, 79, 110, 0.25), transparent 65%);
+  background-attachment: fixed;
   overflow-x: hidden;
 }
 
-/* Asegurar que el contenido esté por encima del fondo */
-body > * {
-  position: relative;
-  z-index: 1;
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--color-accent-strong);
+}
+
+img,
+svg,
+iframe {
+  max-width: 100%;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.section {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--section-padding) var(--space-5);
+}
+
+.section-lead {
+  max-width: 60ch;
+  margin: var(--space-3) auto 0;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.container {
+  width: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--space-4);
+  top: -100px;
+  z-index: 4000;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

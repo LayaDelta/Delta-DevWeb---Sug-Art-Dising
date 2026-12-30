@@ -1,17 +1,7 @@
-/* HomeTemplate.css */
 .home-template-container {
-  min-height: 100vh;
+  width: 100%;
 }
 
-/* Ajustes responsivos */
-@media (max-width: 768px) {
-  .home-template-container {
-    min-height: 100vh;
-  }
-}
-
-@media (max-width: 480px) {
-  .home-template-container {
-    min-height: 100vh;
-  }
+.home-template-container > div {
+  scroll-margin-top: var(--navbar-height);
 }

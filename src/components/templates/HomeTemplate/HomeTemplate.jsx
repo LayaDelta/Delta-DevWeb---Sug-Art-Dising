@@ -1,10 +1,14 @@
-﻿import { useTranslation } from 'react-i18next';
+﻿import { lazy, Suspense } from 'react';
+import { useTranslation } from 'react-i18next';
 import { skills } from '../../../data/skills';
+import AboutSection from '../../organisms/AboutSection/AboutSection';
 import ContactSection from '../../organisms/ContactSection/ContactSection';
 import SkillWall from '../../organisms/SkillWall/SkillWall';
 import WelcomeSection from '../../organisms/WelcomeSection/WelcomeSection';
 import { assetUrl } from '../../../utils/asset';
 import './HomeTemplate.css';
+
+const VideoEditing = lazy(() => import('../../organisms/VideoEditing/VideoEditing'));
 
 const HomeTemplate = () => {
   const { t } = useTranslation();
@@ -19,6 +23,8 @@ const HomeTemplate = () => {
         />
       </div>
 
+      <AboutSection />
+
       <div id="skills">
         <SkillWall
           title={t('home.skills.title')}
@@ -26,6 +32,10 @@ const HomeTemplate = () => {
           skills={skills}
         />
       </div>
+
+      <Suspense fallback={null}>
+        <VideoEditing />
+      </Suspense>
 
       <ContactSection />
     </main>

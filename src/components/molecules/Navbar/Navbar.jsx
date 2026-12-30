@@ -29,6 +29,7 @@ const Navbar = () => {
 
   return (
     <header className="navbar">
+      <a className="skip-link" href="#home">{t('navbar.skip')}</a>
       <a
         className="navbar-logo"
         href="#home"
@@ -48,7 +49,9 @@ const Navbar = () => {
         aria-label={t('navbar.navigation')}
       >
         <a href="#home" onClick={(e) => scrollToSection(e, 'home')}>{t('navbar.home')}</a>
+        <a href="#about" onClick={(e) => scrollToSection(e, 'about')}>{t('navbar.about')}</a>
         <a href="#skills" onClick={(e) => scrollToSection(e, 'skills')}>{t('navbar.skills')}</a>
+        <a href="#video-editing" onClick={(e) => scrollToSection(e, 'video-editing')}>{t('navbar.video')}</a>
         <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>{t('navbar.contact')}</a>
       </nav>
 

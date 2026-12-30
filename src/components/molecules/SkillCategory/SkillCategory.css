@@ -1,25 +1,15 @@
 .skill-category {
-  background: linear-gradient(135deg, #0f172a 0%, #0a0f1c 100%);
-  border-radius: 20px;
-  padding: 1.75rem;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(0, 0, 0, 0.1);
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid rgba(0, 110, 255, 0.2);
-  /* Reducido de 0.4 */
-  flex: 1;
-  min-width: 0;
-  width: 100%;
-  max-width: 100%;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(4px);
-  position: relative;
-  overflow: hidden;
+  height: 100%;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, rgba(16, 29, 51, 0.9), rgba(9, 17, 31, 0.92));
+  box-shadow: var(--shadow-sm);
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-  height: auto;
-  min-height: 100%;
+  transform: translateY(14px);
+  transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s ease;
 }
 
 .skill-category.visible {
@@ -27,131 +17,26 @@
   transform: translateY(0);
 }
 
-.skill-category::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: radial-gradient(circle at center, rgba(75, 0, 130, 0.08) 0%, rgba(0, 0, 0, 0) 70%);
-  animation: voidPulse 10s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 0;
-}
-
-@keyframes voidPulse {
-
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.6;
-    transform: scale(1.1);
-  }
-}
-
 .skill-category:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(var(--primary-rgb), 0.15);
-  border-color: rgba(var(--primary-rgb), 0.3);
+  border-color: var(--color-border-strong);
 }
 
-.skill-category .title {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 3px solid #6b8cae;
-  display: inline-block;
-  color: #e8eef4;
-  text-shadow: 0 0 8px rgba(var(--primary-rgb), 0.5);
-  align-self: center;
-  position: relative;
-  z-index: 1;
-  text-align: center;
-  width: auto;
+.skill-category > .title {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-accent-strong);
+  font-size: 1.15rem;
 }
 
 .technical-skills {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
-  flex: 1;
-  position: relative;
-  z-index: 1;
-  width: 100%;
+  gap: var(--space-4);
 }
 
-/* Estilo para el contenedor de herramientas con separación superior */
-.tool-list-container {
-  margin-top: 1.5rem;
-  position: relative;
-  z-index: 1;
-}
-
-/* Tablet */
-@media (max-width: 992px) {
+@media (min-width: 680px) {
   .skill-category {
-    padding: 1.5rem;
-    min-width: 0;
-  }
-
-  .skill-category .title {
-    font-size: 1.35rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .technical-skills {
-    gap: 1rem;
-  }
-
-  .tool-list-container {
-    margin-top: 1.25rem;
-  }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .skill-category {
-    padding: 1rem;
-    /* Reducido de 1.25rem */
-    border-radius: 16px;
-    transform: translateY(20px);
-  }
-
-  .skill-category .title {
-    font-size: 1.2rem;
-    /* Reducido de 1.25rem */
-    margin-bottom: 0.875rem;
-    /* Reducido de 1rem */
-    padding-bottom: 0.4rem;
-    /* Reducido de 0.5rem */
-  }
-
-  .technical-skills {
-    gap: 0.75rem;
-    /* Reducido de 0.875rem */
-  }
-
-  .tool-list-container {
-    margin-top: 0.875rem;
-    /* Reducido de 1rem */
-  }
-}
-
-/* Para pantallas tras pequeñas */
-@media (max-width: 480px) {
-  .skill-category {
-    padding: 0.875rem;
-    /* Reducido de 1rem */
-  }
-
-  .tool-list-container {
-    margin-top: 0.75rem;
-    /* Reducido de 0.875rem */
+    padding: var(--space-5) var(--space-5) var(--space-6);
   }
 }
