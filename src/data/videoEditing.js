@@ -1,4 +1,4 @@
-export const videoAreas = [
+﻿export const videoAreas = [
   {
     id: 'editing',
     icon: 'edit',
@@ -35,7 +35,7 @@ export const videoProjects = [
     titleKey: 'home.videoEditing.projects.items.laExcusa.title',
     descriptionKey: 'home.videoEditing.projects.items.laExcusa.description',
     tools: ['Adobe Premiere Pro', 'Adobe After Effects'],
-    videoSrc: 'assets/videos/la-excusa.mp4',
+    videoSrc: 'videos/la-excusa.mp4',
     thumbnail: 'assets/videos/la-excusa.webp',
   },
   {
@@ -43,7 +43,7 @@ export const videoProjects = [
     titleKey: 'home.videoEditing.projects.items.perfumes.title',
     descriptionKey: 'home.videoEditing.projects.items.perfumes.description',
     tools: ['Adobe Premiere Pro', 'Adobe After Effects'],
-    videoSrc: 'assets/videos/perfumes.mp4',
+    videoSrc: 'videos/perfumes.mp4',
     thumbnail: 'assets/videos/perfumes.webp',
   },
   {
@@ -51,7 +51,7 @@ export const videoProjects = [
     titleKey: 'home.videoEditing.projects.items.rinItoshi.title',
     descriptionKey: 'home.videoEditing.projects.items.rinItoshi.description',
     tools: ['Adobe Premiere Pro', 'Adobe After Effects'],
-    videoSrc: 'assets/videos/rin-itoshi.mp4',
+    videoSrc: 'videos/rin-itoshi.mp4',
     thumbnail: 'assets/videos/rin-itoshi.webp',
   },
 ];
